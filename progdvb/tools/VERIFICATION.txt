@@ -1,0 +1,29 @@
+VERIFICATION
+============
+
+Package:            progdvb 7.80.2 (ProgDVB Free, 64-bit)
+Software vendor:    Prog — https://www.progdvb.com/
+Package publisher:  Prog (software vendor / author)
+
+The installer embedded in this package is the official ProgDVB build
+distributed by Prog. Prog holds the distribution rights for this file
+and permits its redistribution inside this Chocolatey package; see
+LICENSE.txt in the same folder.
+
+File name:          ProgDVB7.80.2.x64.exe
+Official page:      https://www.progdvb.com/download_progdvb.html
+Direct download:    https://files4.progdvb.com/progdvb/ProgDVB7.80.2.x64.exe
+File size:          33434280 bytes
+SHA256:             12A37F2F2F7829BF107FE1200930FACBA1660D1EB40C338DEDD70535D9CB9A62
+
+The same SHA256 value is checked by tools\chocolateyInstall.ps1 before
+the installer is executed.
+
+Verify manually:
+
+    Get-FileHash .\tools\ProgDVB7.80.2.x64.exe -Algorithm SHA256
+
+The official download from progdvb.com has exactly the same SHA256
+(12A37F2F2F7829BF107FE1200930FACBA1660D1EB40C338DEDD70535D9CB9A62) and size
+(33434280 bytes), so the embedded build is identical to the published one.
+

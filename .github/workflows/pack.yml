@@ -1,0 +1,52 @@
+name: pack
+
+on:
+  push:
+    branches: [ master ]
+    tags: [ 'progdvb-v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    name: Pack package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pack
+        shell: pwsh
+        run: ./pack.ps1 -OutputPath ./dist
+
+      - name: Inspect package
+        shell: pwsh
+        run: |
+          $pkg = Get-ChildItem ./dist/*.nupkg | Select-Object -First 1
+          $zip = "$env:RUNNER_TEMP\pkg.zip"
+          Copy-Item $pkg.FullName $zip
+          Expand-Archive $zip "$env:RUNNER_TEMP\pkg" -Force
+          Get-ChildItem "$env:RUNNER_TEMP\pkg" -Recurse -File |
+            ForEach-Object { "{0,-42} {1,10}" -f $_.FullName.Substring("$env:RUNNER_TEMP\pkg".Length + 1), $_.Length }
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: nupkg
+          path: dist/*.nupkg
+          if-no-files-found: error
+
+  publish:
+    name: Publish to Chocolatey
+    needs: pack
+    if: startsWith(github.ref, 'refs/tags/progdvb-v')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pack and push
+        shell: pwsh
+        env:
+          CHOCO_API_KEY: ${{ secrets.CHOCO_API_KEY }}
+        run: ./pack.ps1 -Push -OutputPath ./dist
