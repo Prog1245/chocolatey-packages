@@ -5,7 +5,7 @@ published by the vendor (Prog).
 
 | Package | Version | Edition | Architecture | Installer |
 |---------|---------|---------|--------------|-----------|
-| [`progdvb`](progdvb) | 7.80.2 | ProgDVB Free | x64 | `tools\ProgDVB7.80.2.x64.exe` |
+| [`progdvb`](progdvb) | 7.80.4 | ProgDVB Free | x64 | `tools\ProgDVB7.80.4.x64.exe` |
 
 ## Layout
 
@@ -14,11 +14,12 @@ published by the vendor (Prog).
 ├─ progdvb\
 │  ├─ progdvb.nuspec              package metadata (id, version, dependencies, ...)
 │  └─ tools\
-│     ├─ ProgDVB7.80.2.x64.exe    official installer, embedded in the package
-│     ├─ chocolateyInstall.ps1    silent install (/S) + SHA256 self-check
+│     ├─ ProgDVB7.80.4.x64.exe    official installer, embedded in the package
+│     ├─ chocolateyInstall.ps1    silent install + SHA256 self-check + WPF cleanup
+│     ├─ wpfskip.txt              legacy ProgTV2/WPF files removed after install
 │     ├─ LICENSE.txt              distribution permission + full EULA text
-│     └─ VERIFICATION.txt         source URL, size and SHA256 of the binary
-├─ pack.ps1                       pack (choco or nuget.exe fallback) and optional push
+│     └─ VERIFICATION.txt         source, size and SHA256 of the binary
+├─ pack.ps1                       pack (choco) and optional push
 └─ .github\workflows\pack.yml     CI: packs on every push, publishes on version tags
 ```
 
@@ -56,9 +57,10 @@ choco uninstall progdvb -y
 ```
 
 What to check manually: the installer runs without windows or prompts,
-shortcuts are created, `choco uninstall` removes the application through the
+shortcuts are created, the files from `wpfskip.txt` are absent from the
+installation folder, `choco uninstall` removes the application through the
 standard ProgDVB uninstaller (no `chocolateyUninstall.ps1` is needed because
-the NSIS uninstaller is registered in Windows).
+the uninstaller is registered in Windows).
 
 ## Publishing
 
@@ -71,7 +73,7 @@ Either locally:
 ```
 
 or from CI: add the API key as the repository secret `CHOCO_API_KEY` and push a
-tag `progdvb-v<version>` (for example `progdvb-v7.80.2`). The `pack` workflow
+tag `progdvb-v<version>` (for example `progdvb-v7.80.4`). The `pack` workflow
 then builds the package and the `publish` job pushes it to
 `https://push.chocolatey.org/`.
 
@@ -82,15 +84,20 @@ and uploads it as the `nupkg` artifact.
 
 - **Embedded binary.** The installer is shipped inside the package, with
   `LICENSE.txt` (vendor permission + EULA text) and `VERIFICATION.txt`
-  (source URL, size, SHA256) as required for embedded binaries.
+  (source, size, SHA256) as required for embedded binaries.
 - **Checksums.** `chocolateyInstall.ps1` verifies the SHA256 of the embedded
   installer before running it; the same value is recorded in
   `VERIFICATION.txt`.
-- **Silent install.** NSIS installer, `/S`, exit code `0`.
+- **Silent install.** Inno Setup installer:
+  `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-`, exit code `0`.
+- **WPF cleanup.** The installer always installs the legacy ProgTV2/WPF
+  components in silent mode. After installation `chocolateyInstall.ps1`
+  removes the files listed in `tools\wpfskip.txt` (`ProgTV2.exe`,
+  `OpenTK*.dll`, `Xamarin.Forms*.dll`, `System.ValueTuple.dll`), deletes the
+  `ProgTV.lnk` shortcut and sets `InstallProgTV2=0` in `Installation.ini`.
 - **64-bit only.** `chocolateyInstall.ps1` stops with a clear message on
-  32-bit systems and when `--forcex86` is used. The 32-bit build
-  (`ProgDVB<version>.Std.exe`) is available on progdvb.com if a separate
-  package is ever needed.
+  32-bit systems and when `--forcex86` is used. The 32-bit build is available
+  on progdvb.com if a separate package is ever needed.
 - **Dependency.** `dotnetfx [4.8,)` — ProgDVB needs .NET Framework 4.7.2 or
   newer.
 - **License.** `licenseUrl` points to the published EULA:
@@ -106,11 +113,13 @@ and uploads it as the `nupkg` artifact.
    Get-FileHash .\progdvb\tools\ProgDVB<version>.x64.exe -Algorithm SHA256
    ```
 2. Update the version, file name, size and hash in:
-   - `progdvb\progdvb.nuspec` (`version`, file name in the description if needed)
+   - `progdvb\progdvb.nuspec` (`version`, description if needed)
    - `progdvb\tools\chocolateyInstall.ps1` (file name and expected hash)
-   - `progdvb\tools\VERIFICATION.txt` (file name, source URL, size, SHA256)
+   - `progdvb\tools\VERIFICATION.txt` (file name, size, SHA256)
+   - `progdvb\tools\LICENSE.txt` (installer file name)
    - `README.md` (package table)
-3. Remove the old installer from `progdvb\tools\`.
+3. Remove the old installer from `progdvb\tools\`; refresh `wpfskip.txt` if the
+   exclusion list changed.
 4. Pack: `.\pack.ps1`.
 5. Commit, tag `progdvb-v<version>` and push (or push the package manually).
 

@@ -1,7 +1,7 @@
 VERIFICATION
 ============
 
-Package:            progdvb 7.80.2 (ProgDVB Free, 64-bit)
+Package:            progdvb 7.80.4 (ProgDVB Free, 64-bit)
 Software vendor:    Prog — https://www.progdvb.com/
 Package publisher:  Prog (software vendor / author)
 
@@ -10,20 +10,21 @@ distributed by Prog. Prog holds the distribution rights for this file
 and permits its redistribution inside this Chocolatey package; see
 LICENSE.txt in the same folder.
 
-File name:          ProgDVB7.80.2.x64.exe
+File name:          ProgDVB7.80.4.x64.exe
 Official page:      https://www.progdvb.com/download_progdvb.html
-Direct download:    https://files4.progdvb.com/progdvb/ProgDVB7.80.2.x64.exe
-File size:          33434280 bytes
-SHA256:             12A37F2F2F7829BF107FE1200930FACBA1660D1EB40C338DEDD70535D9CB9A62
+File size:          26509792 bytes
+SHA256:             AB8D13C9BF05F052305C70FEB7D09A953144BAE95C5CB9482D6A72039C58E81E
 
 The same SHA256 value is checked by tools\chocolateyInstall.ps1 before
 the installer is executed.
 
 Verify manually:
 
-    Get-FileHash .\tools\ProgDVB7.80.2.x64.exe -Algorithm SHA256
+    Get-FileHash .\tools\ProgDVB7.80.4.x64.exe -Algorithm SHA256
 
-The official download from progdvb.com has exactly the same SHA256
-(12A37F2F2F7829BF107FE1200930FACBA1660D1EB40C338DEDD70535D9CB9A62) and size
-(33434280 bytes), so the embedded build is identical to the published one.
+The installer is Authenticode signed by the author:
+IP Borodin Andrey Gennadievich (GlobalSign GCC R45 CodeSigning CA 2020),
+timestamped 2026-10-22.
 
+The package also removes the optional legacy ProgTV2/WPF files listed in
+tools\wpfskip.txt after installation.

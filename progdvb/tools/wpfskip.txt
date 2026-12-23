@@ -1,0 +1,9 @@
+OpenTK.dll
+OpenTK.GLControl.dll
+ProgTV2.exe
+ProgTV2.exe.config
+Xamarin.Forms.Core.dll
+Xamarin.Forms.Platform.dll
+Xamarin.Forms.Platform.WPF.dll
+Xamarin.Forms.Xaml.dll
+System.ValueTuple.dll
