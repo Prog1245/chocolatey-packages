@@ -17,11 +17,11 @@
     <packageSourceUrl>https://github.com/Prog1245/chocolatey-packages/tree/master/progdvb</packageSourceUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <summary>Universal DVB, IPTV and OTT player for Windows</summary>
-    <description>ProgDVB Free is a universal TV and radio player for Windows. It supports DVB-S/S2, DVB-C, DVB-T/T2, ATSC and ISDB-T, and plays IPTV/OTT and local network sources: M3U/M3U8 and XSPF lists, Stalker TV, Xtream Codes, OTT providers with catch-up/archive, DVB over IP, SAT>IP, multicast and local files.
+    <description>ProgDVB Free is a universal TV and radio player for Windows: free internet TV, internet radio, SAP/SDP streams, DVB-S/S2, DVB-C, DVB-T/T2, ATSC and ISDB-T. It plays IPTV/OTT and local network sources: M3U/M3U8 and XSPF lists, Stalker TV, Xtream Codes, OTT providers with catch-up/archive, DVB over IP, SAT>IP, multicast and local files.
 
 Version 7.80.4 adds local network sources support: DLNA and SMB playback, improved SAT>IP, resource search and an improved VOD interface.
 
-The application includes EPG (DVB, XMLTV, JTV), teletext, subtitles, channel logos and auto-updating lists, a channel manager with multiple favourites, skins, HD/4K and H.265/HEVC playback, and HDR-capable MPC renderer support.
+The application includes EPG (DVB, XMLTV, JTV), teletext, subtitles, channel logos and auto-updating lists, a channel manager with multiple favourites, skins, HD/4K playback, and HDR-capable MPC renderer support.
 
 The Free (Standard) edition covers basic playback. The Professional edition adds recording, VOD, scheduler, timeshift, picture-in-picture, mosaic, DiSEqC/CAM and dual-tuner features: https://www.progdvb.com/order.html
 
@@ -31,11 +31,11 @@ This package installs the 64-bit build of ProgDVB Free. Requires Microsoft .NET 
 
 * Installs silently, no reboot required.
 * Uninstalls through the standard Windows uninstaller.
-* The legacy ProgTV2/WPF components (ProgTV2.exe, OpenTK, Xamarin.Forms, System.ValueTuple) are removed after installation; the list is in tools\wpfskip.txt.
+* The legacy WPF components (OpenTK, Xamarin.Forms, System.ValueTuple and the old WPF-based player) are removed after installation; the list is in tools\wpfskip.txt.
 * The installer is embedded in the package; the SHA256 checksum is verified during installation.</description>
     <releaseNotes>https://www.progdvb.com/news.html/</releaseNotes>
     <copyright>© 2001-2026 Prog</copyright>
-    <tags>progdvb dvb dvb-s2 dvb-t2 dvb-c iptv ott sat-ip dlna smb epg tv player hevc</tags>
+    <tags>progdvb dvb dvb-s2 dvb-t2 dvb-c iptv ott sat-ip dlna smb epg tv player free internet radio sap sdp</tags>
     <dependencies>
       <dependency id="dotnetfx" version="[4.8,)" />
     </dependencies>
