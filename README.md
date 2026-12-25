@@ -1,26 +1,26 @@
-# ProgDVB — Chocolatey packages
+# ProgDVB â€” Chocolatey packages
 
 Chocolatey package sources for [ProgDVB](https://www.progdvb.com/progdvb.html),
 published by the vendor (Prog).
 
 | Package | Version | Edition | Architecture | Installer |
 |---------|---------|---------|--------------|-----------|
-| [`progdvb`](progdvb) | 7.80.4 | ProgDVB Free | x64 | `tools\ProgDVB7.80.4.x64.exe` |
+| [`progdvb`](progdvb) | 7.80.5 | ProgDVB Free | x64 | `tools\ProgDVB7.80.5.x64.exe` |
 
 ## Layout
 
 ```
 .
-├─ progdvb\
-│  ├─ progdvb.nuspec              package metadata (id, version, dependencies, ...)
-│  └─ tools\
-│     ├─ ProgDVB7.80.4.x64.exe    official installer, embedded in the package
-│     ├─ chocolateyInstall.ps1    silent install + SHA256 self-check + WPF cleanup
-│     ├─ wpfskip.txt              legacy ProgTV2/WPF files removed after install
-│     ├─ LICENSE.txt              distribution permission + full EULA text
-│     └─ VERIFICATION.txt         source, size and SHA256 of the binary
-├─ pack.ps1                       pack (choco) and optional push
-└─ .github\workflows\pack.yml     CI: packs on every push, publishes on version tags
+â”œâ”€ progdvb\
+â”‚  â”œâ”€ progdvb.nuspec              package metadata (id, version, dependencies, ...)
+â”‚  â””â”€ tools\
+â”‚     â”œâ”€ ProgDVB7.80.5.x64.exe    official installer, embedded in the package
+â”‚     â”œâ”€ chocolateyInstall.ps1    silent install + SHA256 self-check + WPF cleanup
+â”‚     â”œâ”€ wpfskip.txt              legacy ProgTV2/WPF files removed after install
+â”‚     â”œâ”€ LICENSE.txt              distribution permission + full EULA text
+â”‚     â””â”€ VERIFICATION.txt         source, size and SHA256 of the binary
+â”œâ”€ pack.ps1                       pack (choco) and optional push
+â””â”€ .github\workflows\pack.yml     CI: packs on every push, publishes on version tags
 ```
 
 ## Building
@@ -73,7 +73,7 @@ Either locally:
 ```
 
 or from CI: add the API key as the repository secret `CHOCO_API_KEY` and push a
-tag `progdvb-v<version>` (for example `progdvb-v7.80.4`). The `pack` workflow
+tag `progdvb-v<version>` (for example `progdvb-v7.80.5`). The `pack` workflow
 then builds the package and the `publish` job pushes it to
 `https://push.chocolatey.org/`.
 
@@ -98,7 +98,7 @@ and uploads it as the `nupkg` artifact.
 - **64-bit only.** `chocolateyInstall.ps1` stops with a clear message on
   32-bit systems and when `--forcex86` is used. The 32-bit build is available
   on progdvb.com if a separate package is ever needed.
-- **Dependency.** `dotnetfx [4.8,)` — ProgDVB needs .NET Framework 4.7.2 or
+- **Dependency.** `dotnetfx [4.8,)` â€” ProgDVB needs .NET Framework 4.7.2 or
   newer.
 - **License.** `licenseUrl` points to the published EULA:
   <https://www.progdvb.com/html/EULA_progdvb_freeware.html>.

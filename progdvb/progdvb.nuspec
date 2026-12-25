@@ -7,7 +7,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>progdvb</id>
-    <version>7.80.4</version>
+    <version>7.80.5</version>
     <title>ProgDVB Free</title>
     <authors>Prog</authors>
     <owners>Prog</owners>
@@ -19,7 +19,7 @@
     <summary>Universal DVB, IPTV and OTT player for Windows</summary>
     <description>ProgDVB Free is a universal TV and radio player for Windows: free internet TV, internet radio, SAP/SDP streams, DVB-S/S2, DVB-C, DVB-T/T2, ATSC and ISDB-T. It plays IPTV/OTT and local network sources: M3U/M3U8 and XSPF lists, Stalker TV, Xtream Codes, OTT providers with catch-up/archive, DVB over IP, SAT>IP, multicast and local files.
 
-Version 7.80.4 adds local network sources support: DLNA and SMB playback, improved SAT>IP, resource search and an improved VOD interface.
+Version 7.80.5 adds local network sources support: DLNA and SMB playback, improved SAT>IP, resource search and an improved VOD interface.
 
 The application includes EPG (DVB, XMLTV, JTV), teletext, subtitles, channel logos and auto-updating lists, a channel manager with multiple favourites, skins, HD/4K playback, and HDR-capable MPC renderer support.
 
@@ -35,7 +35,7 @@ This package installs the 64-bit build of ProgDVB Free. Requires Microsoft .NET 
 * The installer is embedded in the package; the SHA256 checksum is verified during installation.</description>
     <releaseNotes>https://www.progdvb.com/news.html/</releaseNotes>
     <copyright>© 2001-2026 Prog</copyright>
-    <tags>progdvb dvb dvb-s2 dvb-t2 dvb-c iptv ott sat-ip dlna smb epg tv player free internet radio sap sdp</tags>
+    <tags>progdvb dvb tv digital-tv iptv radio player windows ott m3u m3u8 playlist epg free-tv internet-tv internet-radio satellite dvb-s dvb-c dvb-t atsc isdb-t cable terrestrial stalker xtream-codes xspf torrent-tv sat-ip dvb-over-ip dlna smb xmltv jtv teletext subtitles timeshift recordings vod streaming pip mosaic diseqc cam scheduler</tags>
     <dependencies>
       <dependency id="dotnetfx" version="[4.8,)" />
     </dependencies>

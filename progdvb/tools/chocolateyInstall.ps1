@@ -2,14 +2,14 @@ $ErrorActionPreference = 'Stop'
 
 # This package ships the 64-bit ProgDVB build only.
 if ((Get-OSArchitectureWidth -Compare 32) -or ($env:ChocolateyForceX86 -eq 'true')) {
-  throw 'ProgDVB 7.80.4 is packaged as 64-bit only. Use the 32-bit build from https://www.progdvb.com/download_progdvb.html and a 32-bit package if needed.'
+  throw 'ProgDVB 7.80.5 is packaged as 64-bit only. Use the 32-bit build from https://www.progdvb.com/download_progdvb.html and a 32-bit package if needed.'
 }
 
 $toolsDir  = Split-Path -Parent $MyInvocation.MyCommand.Definition
-$installer = Join-Path $toolsDir 'ProgDVB7.80.4.x64.exe'
+$installer = Join-Path $toolsDir 'ProgDVB7.80.5.x64.exe'
 
 # The installer is embedded in the package; verify it before running.
-$checksum = 'AB8D13C9BF05F052305C70FEB7D09A953144BAE95C5CB9482D6A72039C58E81E'
+$checksum = 'DD0F6916BBC28EC15A4050CF5C269072C9D68B4EEB7D1A0366DDB6F2A5A00749'
 $actual   = (Get-FileHash -Path $installer -Algorithm SHA256).Hash
 if ($actual -ne $checksum) {
   throw "Checksum mismatch for '$installer'. Expected $checksum, got $actual. The package may be corrupted."

@@ -11,7 +11,7 @@ ProgDVB. Andrey Borodin is the author and copyright holder of the software
 and authorizes Prog to distribute it. Prog confirms that it owns the
 distribution rights for the installer contained in this package:
 
-    tools\ProgDVB7.80.4.x64.exe
+    tools\ProgDVB7.80.5.x64.exe
 
 and authorizes its redistribution as part of this package, including
 through the Chocolatey Community Repository.
